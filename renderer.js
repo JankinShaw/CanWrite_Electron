@@ -8,6 +8,19 @@
 document.getElementById('openFile').addEventListener('click', async () => {
     const fileContent = await window.electron.openFile();
     if (fileContent) {
-        document.getElementById('content').innerHTML = marked.parse(fileContent);
+        document.getElementById('editor').value = fileContent;
+        document.getElementById('preview').innerHTML = marked.parse(fileContent);
     }
+});
+
+// ✅ 让 Markdown 预览实时更新
+document.getElementById('editor').addEventListener('input', () => {
+    const content = document.getElementById('editor').value;
+    document.getElementById('preview').innerHTML = marked.parse(content);
+});
+
+// ✅ 保存功能
+document.getElementById('saveFile').addEventListener('click', async () => {
+    const content = document.getElementById('editor').value;
+    await window.electron.saveFile(content);
 });

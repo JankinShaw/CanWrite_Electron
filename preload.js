@@ -1,8 +1,9 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-// ✅ 让前端可以调用 `openFile()` 访问本地文件
+// ✅ 让前端可以调用 Electron API
 contextBridge.exposeInMainWorld('electron', {
-    openFile: async () => await ipcRenderer.invoke('open-file')
+    openFile: async () => await ipcRenderer.invoke('open-file'),
+    saveFile: async (content) => await ipcRenderer.invoke('save-file', content)
 });
 
 // ✅ 确保 `process.versions` 可用

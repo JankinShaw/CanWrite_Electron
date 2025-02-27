@@ -18,16 +18,14 @@ function createWindow() {
     mainWindow.loadFile('index.html');
 }
 
-// 初始化应用
 app.whenReady().then(() => {
     createWindow();
-
-    app.on('activate', function () {
+    app.on('activate', () => {
         if (BrowserWindow.getAllWindows().length === 0) createWindow();
     });
 });
 
-// 处理 "打开文件" 事件
+// ✅ 处理 "打开文件" 事件
 ipcMain.handle('open-file', async () => {
     const { filePaths } = await dialog.showOpenDialog({
         title: '选择 Markdown 文件',
@@ -42,7 +40,21 @@ ipcMain.handle('open-file', async () => {
     return null;
 });
 
-// 监听 macOS 窗口关闭事件
+// ✅ 处理 "保存文件" 事件
+ipcMain.handle('save-file', async (event, content) => {
+    const { filePath } = await dialog.showSaveDialog({
+        title: '保存 Markdown 文件',
+        filters: [{ name: 'Markdown Files', extensions: ['md'] }]
+    });
+
+    if (filePath) {
+        fs.writeFileSync(filePath, content, 'utf-8');
+        return true;
+    }
+
+    return false;
+});
+
 app.on('window-all-closed', () => {
     if (process.platform !== 'darwin') app.quit();
 });
