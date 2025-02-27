@@ -41,3 +41,43 @@ app.on('window-all-closed', function () {
 
 // In this file you can include the rest of your app's specific main process
 // code. You can also put them in separate files and require them here.
+
+const { app, BrowserWindow, dialog, ipcMain } = require('electron');
+const path = require('path');
+const fs = require('fs');
+
+let mainWindow;
+
+app.whenReady().then(() => {
+    mainWindow = new BrowserWindow({
+        width: 1000,
+        height: 800,
+        webPreferences: {
+            preload: path.join(__dirname, 'preload.js'),
+            contextIsolation: true,
+            nodeIntegration: false
+        }
+    });
+
+    mainWindow.loadFile('index.html');
+});
+
+// 处理 "打开文件" 事件
+ipcMain.handle('open-file', async () => {
+    const { filePaths } = await dialog.showOpenDialog({
+        title: '选择 Markdown 文件',
+        filters: [{ name: 'Markdown Files', extensions: ['md'] }],
+        properties: ['openFile']
+    });
+
+    if (filePaths.length > 0) {
+        return fs.readFileSync(filePaths[0], 'utf-8');
+    }
+
+    return null;
+});
+
+// 监听 macOS 窗口关闭事件
+app.on('window-all-closed', () => {
+    if (process.platform !== 'darwin') app.quit();
+});

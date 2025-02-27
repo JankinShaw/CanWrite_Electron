@@ -5,3 +5,9 @@
  * `contextIsolation` is turned on. Use the contextBridge API in `preload.js`
  * to expose Node.js functionality from the main process.
  */
+document.getElementById('openFile').addEventListener('click', async () => {
+    const fileContent = await window.electron.openFile();
+    if (fileContent) {
+        document.getElementById('content').innerHTML = marked.parse(fileContent);
+    }
+});
