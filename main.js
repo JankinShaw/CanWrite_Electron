@@ -25,21 +25,46 @@ app.whenReady().then(() => {
     });
 });
 
-// ✅ 处理 "打开文件" 事件
-ipcMain.handle('open-file', async () => {
+// ✅ 选择文件夹并列出所有 Markdown 文件
+ipcMain.handle('open-folder', async () => {
     const { filePaths } = await dialog.showOpenDialog({
-        title: '选择 Markdown 文件',
-        filters: [{ name: 'Markdown Files', extensions: ['md'] }],
-        properties: ['openFile']
+        title: '选择文件夹',
+        properties: ['openDirectory']
     });
 
     if (filePaths.length > 0) {
-        return {
-            filePath: filePaths[0],
-            content: fs.readFileSync(filePaths[0], 'utf-8')
-        };
+        const folderPath = filePaths[0];
+        const allFiles = getAllFiles(folderPath);
+        return allFiles.map(filePath => ({
+            path: filePath,
+            name: path.relative(folderPath, filePath)
+        }));
     }
-    return { filePath: null, content: "" };
+
+    return [];
+});
+
+// ✅ 递归获取所有 Markdown 文件
+function getAllFiles(dir) {
+    let results = [];
+    const list = fs.readdirSync(dir);
+    list.forEach(file => {
+        file = path.join(dir, file);
+        const stat = fs.statSync(file);
+        if (stat && stat.isDirectory()) {
+            results = results.concat(getAllFiles(file)); // 递归子目录
+        } else if (file.endsWith('.md')) {
+            results.push(file);
+        }
+    });
+    return results;
+}
+
+// ✅ 打开 Markdown 文件
+ipcMain.handle('open-file', async (event, filePath) => {
+    return {
+        content: fs.readFileSync(filePath, 'utf-8')
+    };
 });
 
 // ✅ 处理 "保存到原文件" 事件
@@ -60,7 +85,7 @@ ipcMain.handle('save-as-file', async (event, content) => {
 
     if (filePath) {
         fs.writeFileSync(filePath, content, 'utf-8');
-        return filePath; // 返回新文件路径
+        return filePath;
     }
 
     return null;
