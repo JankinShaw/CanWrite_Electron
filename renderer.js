@@ -1,30 +1,54 @@
-let currentFilePath = null;
+// 初始化所见即所得编辑器
+document.addEventListener("DOMContentLoaded", function () {
+    const editor = document.getElementById("editor");
 
-// 选择文件夹，加载所有 Markdown 文件
-document.getElementById('openFolder').addEventListener('click', async () => {
-    const files = await window.electron.openFolder();
-    const fileTreeContainer = document.getElementById('fileTree');
-    fileTreeContainer.innerHTML = '';
+    // 监听用户输入
+    editor.addEventListener("input", function () {
+        formatMarkdown(editor);
+    });
 
-    files.forEach(file => {
-        const fileItem = document.createElement('div');
-        fileItem.classList.add('file-item');
-        fileItem.textContent = file.name;
-        fileItem.addEventListener('click', () => openFile(file.path));
-        fileTreeContainer.appendChild(fileItem);
+    // 监听快捷键
+    editor.addEventListener("keydown", function (event) {
+        if (event.metaKey || event.ctrlKey) {
+            switch (event.key) {
+                case "b":
+                    document.execCommand("bold");
+                    event.preventDefault();
+                    break;
+                case "i":
+                    document.execCommand("italic");
+                    event.preventDefault();
+                    break;
+                case "k":
+                    const url = prompt("输入链接地址:");
+                    if (url) document.execCommand("createLink", false, url);
+                    event.preventDefault();
+                    break;
+            }
+        }
     });
 });
 
-// 打开 Markdown 文件
-async function openFile(filePath) {
-    const { content } = await window.electron.openFile(filePath);
-    currentFilePath = filePath;
-    document.getElementById('editor').value = content;
-    document.getElementById('preview').innerHTML = marked.parse(content);
-}
+// Markdown 格式化函数
+function formatMarkdown(editor) {
+    let content = editor.innerHTML;
 
-// 监听文本输入，实时更新预览
-document.getElementById('editor').addEventListener('input', () => {
-    const content = document.getElementById('editor').value;
-    document.getElementById('preview').innerHTML = marked.parse(content);
-});
+    // **加粗** → <strong>加粗</strong>
+    content = content.replace(/\*\*(.*?)\*\*/g, "<strong>$1</strong>");
+
+    // *斜体* → <em>斜体</em>
+    content = content.replace(/\*(.*?)\*/g, "<em>$1</em>");
+
+    // # 标题1 → <h1>标题1</h1>
+    content = content.replace(/^# (.*$)/gm, "<h1>$1</h1>");
+    content = content.replace(/^## (.*$)/gm, "<h2>$1</h2>");
+    content = content.replace(/^### (.*$)/gm, "<h3>$1</h3>");
+
+    // `代码` → <code>代码</code>
+    content = content.replace(/`([^`]+)`/g, "<code>$1</code>");
+
+    // > 引用 → <blockquote>引用</blockquote>
+    content = content.replace(/^> (.*$)/gm, "<blockquote>$1</blockquote>");
+
+    editor.innerHTML = content;
+}

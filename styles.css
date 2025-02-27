@@ -1,70 +1,9 @@
-/* 全局样式 */
-body {
-    font-family: 'Inter', sans-serif;
-    background: #1e1e1e;
-    color: #fff;
-    display: flex;
-    height: 100vh;
-    margin: 0;
-}
-.app {
-    display: flex;
-    width: 100%;
-    height: 100%;
-}
-.sidebar {
-    width: 250px;
-    background: #252526;
-    padding: 15px;
-    overflow-y: auto;
-    border-right: 1px solid #333;
-}
-.sidebar button {
-    width: 100%;
-    padding: 10px;
-    background: #3a3a3a;
-    border: none;
-    color: white;
-    cursor: pointer;
-    border-radius: 5px;
-    transition: background 0.2s;
-}
-.sidebar button:hover {
-    background: #505050;
-}
-.content {
-    flex-grow: 1;
-    display: flex;
-    flex-direction: column;
-    background: #1e1e1e;
-}
-.toolbar {
-    background: #252526;
-    padding: 10px;
-    display: flex;
-    gap: 10px;
-    border-bottom: 1px solid #333;
-}
-.editor-container {
-    display: flex;
-    flex-grow: 1;
-}
-#editor {
-    width: 50%;
-    height: 100%;
-    font-family: monospace;
-    font-size: 16px;
-    padding: 15px;
-    border: none;
-    background: #1e1e1e;
-    color: white;
-    outline: none;
-}
-#preview {
-    width: 50%;
-    height: 100%;
-    padding: 15px;
-    border-left: 1px solid #333;
-    overflow-y: auto;
-    background: #252526;
-}
+
+/* 支持 Markdown 语法的格式 */
+#editor h1 { font-size: 2em; font-weight: bold; margin-bottom: 10px; }
+#editor h2 { font-size: 1.5em; font-weight: bold; margin-bottom: 10px; }
+#editor h3 { font-size: 1.2em; font-weight: bold; margin-bottom: 10px; }
+#editor strong { font-weight: bold; }
+#editor em { font-style: italic; }
+#editor blockquote { border-left: 4px solid gray; padding-left: 10px; color: gray; }
+#editor code { font-family: monospace; background: #2d2d2d; padding: 2px 5px; border-radius: 4px; }

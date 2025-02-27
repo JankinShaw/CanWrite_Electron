@@ -9,10 +9,9 @@
 
     <link rel="stylesheet" href="styles.css">
     
-    <!-- Markdown 解析 & 交互 -->
+    <!-- 所见即所得编辑器 -->
     <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
-    <script src="https://cdn.jsdelivr.net/npm/datatables.net"></script>
+    <script src="https://cdn.jsdelivr.net/npm/medium-editor"></script>
     <script src="renderer.js" defer></script>
 </head>
 <body>
@@ -26,20 +25,10 @@
         <!-- 主要内容区 -->
         <main class="content">
             <div class="toolbar">
-                <select id="viewMode">
-                    <option value="list">📄 List</option>
-                    <option value="document">📝 Document</option>
-                    <option value="calendar">📆 Calendar</option>
-                    <option value="spreadsheet">📊 Spreadsheet</option>
-                    <option value="summary">📜 One Page Summary</option>
-                </select>
+                <button id="saveFile">💾 保存</button>
+                <button id="saveAsFile">📁 另存为...</button>
             </div>
-            <div id="editorContainer">
-                <textarea id="editor"></textarea>
-                <div id="preview"></div>
-            </div>
-            <div id="calendarContainer" class="hidden"></div>
-            <div id="tableContainer" class="hidden"></div>
+            <div id="editor" contenteditable="true"></div>
         </main>
     </div>
 </body>
