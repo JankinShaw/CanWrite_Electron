@@ -1,13 +1,35 @@
-
-/* renderer.js */
 document.getElementById('loadButton').addEventListener('click', async () => {
     const folderPath = await window.electronAPI.selectDirectory();
     if (!folderPath) return;
-    
+  
     document.getElementById('filePath').innerText = `Selected: ${folderPath}`;
+  
+    const folderStructure = await window.electronAPI.readFolderStructure(folderPath);
+    generateSidebar(folderStructure);
+  
     const data = await window.electronAPI.readMarkdownFiles(folderPath);
     generateTable(data);
   });
+  
+  function generateSidebar(structure, parentElement = document.getElementById('sidebar')) {
+    parentElement.innerHTML = '';
+    
+    structure.forEach(item => {
+      const entry = document.createElement('div');
+      entry.textContent = item.name;
+      entry.classList.add(item.type);
+      entry.addEventListener('mouseenter', () => entry.classList.add('hover'));
+      entry.addEventListener('mouseleave', () => entry.classList.remove('hover'));
+  
+      parentElement.appendChild(entry);
+      if (item.type === 'folder') {
+        const subFolder = document.createElement('div');
+        subFolder.classList.add('sub-folder');
+        parentElement.appendChild(subFolder);
+        generateSidebar(item.children, subFolder);
+      }
+    });
+  }
   
   function generateTable(data) {
     const table = document.getElementById('spreadsheet');

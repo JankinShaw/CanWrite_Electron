@@ -1,4 +1,3 @@
-/* main.js */
 const { app, BrowserWindow, dialog, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
@@ -33,11 +32,30 @@ ipcMain.handle('select-directory', async () => {
   return filePaths[0];
 });
 
+ipcMain.handle('read-folder-structure', async (_, folderPath) => {
+  function getFolderStructure(dir) {
+    return fs.readdirSync(dir, { withFileTypes: true }).map(entry => {
+      const fullPath = path.join(dir, entry.name);
+      return entry.isDirectory() ? { name: entry.name, type: 'folder', children: getFolderStructure(fullPath) } : { name: entry.name, type: 'file' };
+    });
+  }
+  return getFolderStructure(folderPath);
+});
+
 ipcMain.handle('read-markdown-files', async (_, folderPath) => {
-  const files = fs.readdirSync(folderPath).filter(file => file.endsWith('.md'));
-  const data = files.map(file => {
-    const filePath = path.join(folderPath, file);
-    return { filename: file, ...parseMarkdown(filePath) };
-  });
-  return data;
+  function getAllMarkdownFiles(dir) {
+    let results = [];
+    fs.readdirSync(dir, { withFileTypes: true }).forEach(entry => {
+      const fullPath = path.join(dir, entry.name);
+      if (entry.isDirectory()) {
+        results = results.concat(getAllMarkdownFiles(fullPath));
+      } else if (entry.isFile() && fullPath.endsWith('.md')) {
+        results.push(fullPath);
+      }
+    });
+    return results;
+  }
+
+  const files = getAllMarkdownFiles(folderPath);
+  return files.map(filePath => ({ filename: path.basename(filePath), ...parseMarkdown(filePath) }));
 });

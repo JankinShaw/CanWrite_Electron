@@ -1,5 +1,3 @@
-
-/* utils.js */
 const fs = require('fs');
 const matter = require('gray-matter');
 

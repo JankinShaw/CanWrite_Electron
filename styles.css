@@ -1,9 +1,51 @@
 body {
+    display: flex;
     font-family: Arial, sans-serif;
-    text-align: center;
-    margin: 20px;
+    margin: 0;
 }
 
-h1 {
-    color: #333;
+#sidebar {
+    width: 250px;
+    padding: 20px;
+    background: #f4f4f4;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+#sidebar div {
+    padding: 8px;
+    cursor: pointer;
+}
+
+#sidebar .folder {
+    font-weight: bold;
+}
+
+#sidebar .sub-folder {
+    padding-left: 15px;
+}
+
+#sidebar div.hover {
+    background-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+#main-content {
+    flex: 1;
+    padding: 20px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #ddd;
+    padding: 8px;
+}
+
+th {
+    background: #333;
+    color: white;
 }
