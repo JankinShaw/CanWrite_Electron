@@ -1,35 +1,14 @@
 <!DOCTYPE html>
-<html lang="zh">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>CanWrite - Markdown Editor</title>
-
-    <!-- 允许加载 `marked.js` 解析 Markdown -->
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline'">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CanWrite App</title>
     <link rel="stylesheet" href="styles.css">
-    
-    <!-- 所见即所得编辑器 -->
-    <script src="https://cdn.jsdelivr.net/npm/marked@4.3.0/marked.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/medium-editor"></script>
-    <script src="renderer.js" defer></script>
 </head>
 <body>
-    <div class="app">
-        <!-- 侧边栏 -->
-        <aside class="sidebar">
-            <button id="openFolder">📁 选择文件夹</button>
-            <div id="fileTree"></div>
-        </aside>
-
-        <!-- 主要内容区 -->
-        <main class="content">
-            <div class="toolbar">
-                <button id="saveFile">💾 保存</button>
-                <button id="saveAsFile">📁 另存为...</button>
-            </div>
-            <div id="editor" contenteditable="true"></div>
-        </main>
-    </div>
+    <h1>Welcome to CanWrite App</h1>
+    <p id="content">Loading...</p>
+    <script src="renderer.js"></script>
 </body>
 </html>

@@ -1,9 +1,9 @@
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 20px;
+}
 
-/* 支持 Markdown 语法的格式 */
-#editor h1 { font-size: 2em; font-weight: bold; margin-bottom: 10px; }
-#editor h2 { font-size: 1.5em; font-weight: bold; margin-bottom: 10px; }
-#editor h3 { font-size: 1.2em; font-weight: bold; margin-bottom: 10px; }
-#editor strong { font-weight: bold; }
-#editor em { font-style: italic; }
-#editor blockquote { border-left: 4px solid gray; padding-left: 10px; color: gray; }
-#editor code { font-family: monospace; background: #2d2d2d; padding: 2px 5px; border-radius: 4px; }
+h1 {
+    color: #333;
+}
