@@ -1,5 +1,8 @@
-const { contextBridge } = require('electron');
+
+/* preload.js */
+const { contextBridge, ipcRenderer } = require('electron');
 
 contextBridge.exposeInMainWorld('electronAPI', {
-  // 这里可以添加主进程和渲染进程的交互接口
+  selectDirectory: () => ipcRenderer.invoke('select-directory'),
+  readMarkdownFiles: (folderPath) => ipcRenderer.invoke('read-markdown-files', folderPath)
 });

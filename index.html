@@ -1,3 +1,4 @@
+/* index.html */
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,8 +8,14 @@
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <h1>Welcome to CanWrite App</h1>
-    <p id="content">Loading...</p>
+    <div id="sidebar">
+        <button id="loadButton">Load Markdown Folder</button>
+        <p id="filePath">No folder selected.</p>
+    </div>
+    <div id="main-content">
+        <h1>Markdown Spreadsheet</h1>
+        <table id="spreadsheet"></table>
+    </div>
     <script src="renderer.js"></script>
 </body>
 </html>
