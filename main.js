@@ -34,25 +34,36 @@ ipcMain.handle('open-file', async () => {
     });
 
     if (filePaths.length > 0) {
-        return fs.readFileSync(filePaths[0], 'utf-8');
+        return {
+            filePath: filePaths[0],
+            content: fs.readFileSync(filePaths[0], 'utf-8')
+        };
     }
-
-    return null;
+    return { filePath: null, content: "" };
 });
 
-// ✅ 处理 "保存文件" 事件
-ipcMain.handle('save-file', async (event, content) => {
+// ✅ 处理 "保存到原文件" 事件
+ipcMain.handle('save-file', async (event, filePath, content) => {
+    if (filePath) {
+        fs.writeFileSync(filePath, content, 'utf-8');
+        return true;
+    }
+    return false;
+});
+
+// ✅ 处理 "另存为新文件" 事件
+ipcMain.handle('save-as-file', async (event, content) => {
     const { filePath } = await dialog.showSaveDialog({
-        title: '保存 Markdown 文件',
+        title: '另存为...',
         filters: [{ name: 'Markdown Files', extensions: ['md'] }]
     });
 
     if (filePath) {
         fs.writeFileSync(filePath, content, 'utf-8');
-        return true;
+        return filePath; // 返回新文件路径
     }
 
-    return false;
+    return null;
 });
 
 app.on('window-all-closed', () => {

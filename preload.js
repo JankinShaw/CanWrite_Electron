@@ -1,9 +1,9 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
-// ✅ 让前端可以调用 Electron API
 contextBridge.exposeInMainWorld('electron', {
     openFile: async () => await ipcRenderer.invoke('open-file'),
-    saveFile: async (content) => await ipcRenderer.invoke('save-file', content)
+    saveFile: async (filePath, content) => await ipcRenderer.invoke('save-file', filePath, content),
+    saveAsFile: async (content) => await ipcRenderer.invoke('save-as-file', content)
 });
 
 // ✅ 确保 `process.versions` 可用
@@ -17,3 +17,4 @@ window.addEventListener('DOMContentLoaded', () => {
         replaceText(`${type}-version`, process.versions[type]);
     }
 });
+
