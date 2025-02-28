@@ -1,6 +1,6 @@
-/* ========== 全局样式 ========== */
+/* ========== 全局布局 ========== */
 body {
-    font-family: 'Inter', 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     background-color: #f7f7f7;
     color: #333;
     margin: 0;
@@ -18,9 +18,7 @@ body {
     height: 100vh;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
     transition: width 0.3s ease;
-    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
 }
 
 #leftBar button {
@@ -39,124 +37,71 @@ body {
     background-color: #f0f0f0;
 }
 
-/* ========== 主内容区 ========== */
+/* ========== 中间内容区（Spreadsheet） ========== */
 #main-content {
     flex-grow: 1;
     padding: 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
 }
 
-/* ========== Spreadsheet 样式 ========== */
+#spreadsheetSection {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+    width: 80%;
+}
 
-/* ========== 表格基础样式 ========== */
+/* ========== 右侧 Filter Bar ========== */
+#rightBar {
+    width: 250px;
+    background: white;
+    border-left: 1px solid #ddd;
+    padding: 20px;
+    height: 100vh;
+    overflow-y: auto;
+    box-shadow: -2px 0 5px rgba(0, 0, 0, 0.05);
+}
+
+#rightBar h3 {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+/* ========== 表格样式优化 ========== */
 #spreadsheet {
     width: 100%;
     border-collapse: collapse;
     font-size: 16px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05); /* 添加淡淡的整体阴影 */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
     border-radius: 8px;
     overflow: hidden;
 }
 
-/* ========== 表头样式（横轴加阴影） ========== */
 #spreadsheet thead th {
     background-color: #f7f7f7;
     font-weight: 700;
     text-align: left;
     padding: 12px;
     border-bottom: 2px solid #e0e0e0;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05); /* 表头阴影 */
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
 }
 
-/* ========== 左侧行标签（纵轴加阴影） ========== */
 #spreadsheet tbody th {
     background-color: #f7f7f7;
     font-weight: 600;
     padding: 10px;
     text-align: left;
     width: 150px;
-    border-right: 2px solid #e0e0e0;
     border-bottom: 1px solid #e0e0e0;
-    box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.05); /* 纵轴阴影 */
+    border-right: 2px solid #e0e0e0;
+    box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.05);
 }
 
-/* ========== 单元格样式 ========== */
 #spreadsheet tbody td {
     padding: 10px;
     border-bottom: 1px solid #e0e0e0;
-}
-
-/* ========== 让表格的最后一行没有多余的底部线条 ========== */
-#spreadsheet tbody tr:last-child td {
-    border-bottom: none;
-}
-
-
-
-
-/* ========== 筛选器样式 ========== */
-#filterContainer {
-    margin-top: 10px;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-select {
-    padding: 8px;
-    font-size: 14px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-    width: 200px;
-    background: white;
-    cursor: pointer;
-}
-
-select:focus {
-    border-color: #0078D4;
-    outline: none;
-}
-
-/* ========== 按钮美化 ========== */
-button {
-    cursor: pointer;
-    border: none;
-    font-size: 14px;
-    padding: 10px 15px;
-    border-radius: 6px;
-    transition: background 0.2s ease-in-out;
-}
-
-#resetFiltersButton {
-    background-color: #d9534f;
-    color: white;
-}
-
-#resetFiltersButton:hover {
-    background-color: #c9302c;
-}
-
-#loadButton {
-    background-color: #0078D4;
-    color: white;
-}
-
-#loadButton:hover {
-    background-color: #0056a3;
-}
-
-/* ========== YAML 可见性设置 ========== */
-#yamlVisibilityContainer {
-    margin-top: 15px;
-    padding: 12px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-    background: #f9f9f9;
-}
-
-#yamlVisibilityContainer strong {
-    font-weight: 600;
-}
-
-#yamlVisibilityOptions {
-    margin-top: 5px;
 }

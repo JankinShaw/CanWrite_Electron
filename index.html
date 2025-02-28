@@ -6,12 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CanWrite App</title>
     <link rel="stylesheet" href="styles.css">
-
-    <!-- 替换 Google Fonts，使用 Notion 风格 Sans-serif 字体 -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=IBM+Plex+Sans:wght@300;400;600&display=swap" rel="stylesheet">
 </head>
 
 <body>
+    <!-- 左侧 Sidebar -->
     <div id="leftBar">
         <button id="toggleSidebar">☰</button>
         <div id="functionList">
@@ -20,22 +18,26 @@
         <div id="folderStructure"></div>
     </div>
 
+    <!-- 中间内容区 -->
     <div id="main-content">
         <div id="spreadsheetSection">
             <button id="loadButton">Load Markdown Folder</button>
             <p id="filePath">No folder selected.</p>
 
-            <div id="filterContainer"></div>
-
-            <button id="resetFiltersButton">Reset Filters</button>
-
-            <div id="yamlVisibilityContainer">
-                <strong>Toggle YAML Visibility:</strong>
-                <div id="yamlVisibilityOptions"></div>
-            </div>
-
             <h1>Spreadsheet View</h1>
             <table id="spreadsheet"></table>
+        </div>
+    </div>
+
+    <!-- 右侧 Filter Bar -->
+    <div id="rightBar">
+        <h3>Filters</h3>
+        <div id="filterContainer"></div>
+        <button id="resetFiltersButton">Reset Filters</button>
+
+        <h3>YAML Visibility</h3>
+        <div id="yamlVisibilityContainer">
+            <div id="yamlVisibilityOptions"></div>
         </div>
     </div>
 
