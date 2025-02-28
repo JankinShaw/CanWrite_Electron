@@ -11,13 +11,30 @@
         body {
             font-family: 'Merriweather', serif;
         }
-        #tagFilter {
+        #filterContainer {
             margin-top: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        select {
             padding: 5px;
             font-size: 16px;
             border-radius: 5px;
             border: 1px solid #ccc;
             width: 200px;
+        }
+        #resetFiltersButton {
+            padding: 8px 12px;
+            font-size: 14px;
+            border: none;
+            border-radius: 5px;
+            background-color: #d9534f;
+            color: white;
+            cursor: pointer;
+        }
+        #resetFiltersButton:hover {
+            background-color: #c9302c;
         }
     </style>
 </head>
@@ -36,7 +53,10 @@
             
             <!-- 筛选器容器，自动填充筛选选项 -->
             <div id="filterContainer"></div>
-        
+
+            <!-- Reset Filters 按钮 -->
+            <button id="resetFiltersButton">Reset Filters</button>
+
             <h1>Spreadsheet View</h1>
             <table id="spreadsheet"></table>
        

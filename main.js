@@ -65,3 +65,4 @@ ipcMain.handle('filter-by-tag', async (_, folderPath, selectedTag) => {
   const filteredFiles = files.filter(file => file.metadata.tags && file.metadata.tags.includes(selectedTag));
   return filteredFiles;
 });
+

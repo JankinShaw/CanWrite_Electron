@@ -156,3 +156,21 @@ function applyFilters() {
       generateTable(filteredData);
   });
 }
+
+// 监听 Reset Filters 按钮
+document.getElementById('resetFiltersButton').addEventListener('click', resetFilters);
+
+function resetFilters() {
+    // 清空所有 select 筛选器
+    document.querySelectorAll('#filterContainer select').forEach(select => {
+        select.value = "";
+    });
+
+    // 重新加载所有 Markdown 数据
+    const folderPath = document.getElementById('filePath').innerText.replace('Selected: ', '');
+    if (!folderPath) return;
+
+    window.electronAPI.readMarkdownFiles(folderPath).then(data => {
+        generateTable(data);
+    });
+}
