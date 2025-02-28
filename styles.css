@@ -4,28 +4,46 @@ body {
     margin: 0;
 }
 
-#sidebar {
+#leftBar {
     width: 250px;
-    padding: 20px;
+    padding: 10px;
     background: #f4f4f4;
     height: 100vh;
     overflow-y: auto;
+    transition: width 0.3s ease;
 }
 
-#sidebar div {
+#leftBar.collapsed {
+    width: 50px;
+}
+
+#toggleSidebar {
+    width: 100%;
+    padding: 10px;
+    font-size: 20px;
+    background: #ddd;
+    border: none;
+    cursor: pointer;
+}
+
+#leftPanel {
+    margin-top: 10px;
+}
+
+#folderStructure div {
     padding: 8px;
     cursor: pointer;
 }
 
-#sidebar .folder {
+#folderStructure .folder {
     font-weight: bold;
 }
 
-#sidebar .sub-folder {
+#folderStructure .sub-folder {
     padding-left: 15px;
 }
 
-#sidebar div.hover {
+#folderStructure div.hover {
     background-color: rgba(0, 0, 0, 0.1);
     box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
 }

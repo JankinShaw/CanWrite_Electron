@@ -1,4 +1,8 @@
-document.getElementById('loadButton').addEventListener('click', async () => {
+document.getElementById('toggleSidebar').addEventListener('click', () => {
+    document.getElementById('leftBar').classList.toggle('collapsed');
+  });
+  
+  document.getElementById('loadButton').addEventListener('click', async () => {
     const folderPath = await window.electronAPI.selectDirectory();
     if (!folderPath) return;
   
@@ -11,9 +15,9 @@ document.getElementById('loadButton').addEventListener('click', async () => {
     generateTable(data);
   });
   
-  function generateSidebar(structure, parentElement = document.getElementById('sidebar')) {
+  function generateSidebar(structure, parentElement = document.getElementById('folderStructure')) {
     parentElement.innerHTML = '';
-    
+  
     structure.forEach(item => {
       const entry = document.createElement('div');
       entry.textContent = item.name;
