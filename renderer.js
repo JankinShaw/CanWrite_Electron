@@ -50,46 +50,49 @@ function generateSidebar(structure, parentElement = document.getElementById('fol
 }
 
 // 生成表格数据
+// 生成表格数据
 function generateTable(data) {
-  const table = document.getElementById('spreadsheet');
-  table.innerHTML = '';
+    const table = document.getElementById("spreadsheet");
+    table.innerHTML = ""; // 清空表格
 
-  if (data.length === 0) {
-      table.innerHTML = '<p>No Markdown files found.</p>';
-      return;
-  }
+    if (data.length === 0) {
+        table.innerHTML = '<p>No Markdown files found.</p>';
+        return;
+    }
 
-  // 获取用户选择的 YAML 可见性字段
-  const visibleFields = getVisibleYamlFields();
-  
-  if (visibleFields.length === 0) {
-      showTemporaryAlert("At least one YAML field must be selected.");
-      return;
-  }
+    // 获取用户选择的 YAML 可见性字段
+    const visibleFields = getVisibleYamlFields();
+    if (visibleFields.length === 0) {
+        showTemporaryAlert("At least one YAML field must be selected.");
+        return;
+    }
 
-  const headerRow = document.createElement('tr');
-  visibleFields.forEach(header => {
-      const th = document.createElement('th');
-      th.textContent = header;
-      headerRow.appendChild(th);
-  });
-  table.appendChild(headerRow);
+    // 创建表头
+    const headerRow = document.createElement("tr");
+    visibleFields.forEach(header => {
+        const th = document.createElement("th");
+        th.textContent = header;
+        headerRow.appendChild(th);
+    });
+    table.appendChild(headerRow);
 
-  data.forEach(file => {
-      const row = document.createElement('tr');
-      visibleFields.forEach(key => {
-          row.appendChild(createCell(file.metadata[key] || ""));
-      });
-      table.appendChild(row);
-  });
+    // 创建表格内容
+    data.forEach(file => {
+        const row = document.createElement("tr");
+        visibleFields.forEach(key => {
+            row.appendChild(createCell(file.metadata[key] || ""));
+        });
+        table.appendChild(row);
+    });
 }
 
-// 创建表格单元格
+// **创建表格单元格**
 function createCell(text) {
-  const td = document.createElement('td');
-  td.textContent = text;
-  return td;
+    const td = document.createElement("td");
+    td.textContent = text;
+    return td;
 }
+
 
 // **解析所有 YAML 数据并创建筛选器**
 function updateFilters(data) {

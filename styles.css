@@ -46,12 +46,52 @@ body {
 }
 
 /* ========== Spreadsheet 样式 ========== */
-#spreadsheetSection {
-    background: white;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
+
+/* ========== 表格基础样式 ========== */
+#spreadsheet {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 16px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05); /* 添加淡淡的整体阴影 */
+    border-radius: 8px;
+    overflow: hidden;
 }
+
+/* ========== 表头样式（横轴加阴影） ========== */
+#spreadsheet thead th {
+    background-color: #f7f7f7;
+    font-weight: 700;
+    text-align: left;
+    padding: 12px;
+    border-bottom: 2px solid #e0e0e0;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05); /* 表头阴影 */
+}
+
+/* ========== 左侧行标签（纵轴加阴影） ========== */
+#spreadsheet tbody th {
+    background-color: #f7f7f7;
+    font-weight: 600;
+    padding: 10px;
+    text-align: left;
+    width: 150px;
+    border-right: 2px solid #e0e0e0;
+    border-bottom: 1px solid #e0e0e0;
+    box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.05); /* 纵轴阴影 */
+}
+
+/* ========== 单元格样式 ========== */
+#spreadsheet tbody td {
+    padding: 10px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* ========== 让表格的最后一行没有多余的底部线条 ========== */
+#spreadsheet tbody tr:last-child td {
+    border-bottom: none;
+}
+
+
+
 
 /* ========== 筛选器样式 ========== */
 #filterContainer {
