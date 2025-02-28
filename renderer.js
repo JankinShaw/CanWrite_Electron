@@ -77,7 +77,11 @@ function generateTable(data) {
     const headerRow = document.createElement("tr");
     visibleFields.forEach(header => {
         const th = document.createElement("th");
-        th.textContent = header;
+
+        // 转换首字母大写
+        const formattedHeader = header.charAt(0).toUpperCase() + header.slice(1);
+        th.textContent = formattedHeader;
+
         headerRow.appendChild(th);
     });
     table.appendChild(headerRow);
