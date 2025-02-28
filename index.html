@@ -8,35 +8,42 @@
 </head>
 <body>
 
-    <!-- 左侧 Sidebar -->
-    <div id="leftBar">
+    <!-- 顶部栏 -->
+    <div id="topBar">
         <button id="toggleSidebar">☰ Toggle Sidebar</button>
-        <div id="functionList">
-            <button id="spreadsheetButton">Spreadsheet</button>
-        </div>
-        <div id="folderStructure"></div>
+        <h1>CanWrite App</h1>
+        <button id="toggleRightBar">☰ Toggle Filters</button>
     </div>
 
-    <!-- 中间内容区 -->
-    <div id="main-content">
-        <button id="toggleRightBar" class="toggle-button">☰ Toggle Filters</button> <!-- 右侧栏按钮 -->
-        <div id="spreadsheetSection">
-            <button id="loadButton">Load Markdown Folder</button>
-            <p id="filePath">No folder selected.</p>
-            <h1>Spreadsheet View</h1>
-            <table id="spreadsheet"></table>
+    <div id="container">
+        <!-- 左侧 Sidebar -->
+        <div id="leftBar">
+            <div id="functionList">
+                <button id="spreadsheetButton">Spreadsheet</button>
+            </div>
+            <div id="folderStructure"></div>
         </div>
-    </div>
 
-    <!-- 右侧 Filter Bar -->
-    <div id="rightBar">
-        <h3>Filters</h3>
-        <div id="filterContainer"></div>
-        <button id="resetFiltersButton">Reset Filters</button>
+        <!-- 中间内容区 -->
+        <div id="main-content">
+            <div id="spreadsheetSection">
+                <button id="loadButton">Load Markdown Folder</button>
+                <p id="filePath">No folder selected.</p>
+                <h1>Spreadsheet View</h1>
+                <table id="spreadsheet"></table>
+            </div>
+        </div>
 
-        <h3>YAML Visibility</h3>
-        <div id="yamlVisibilityContainer">
-            <div id="yamlVisibilityOptions"></div>
+        <!-- 右侧 Filter Bar -->
+        <div id="rightBar">
+            <h3>Filters</h3>
+            <div id="filterContainer"></div>
+            <button id="resetFiltersButton">Reset Filters</button>
+
+            <h3>YAML Visibility</h3>
+            <div id="yamlVisibilityContainer">
+                <div id="yamlVisibilityOptions"></div>
+            </div>
         </div>
     </div>
 

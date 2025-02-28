@@ -72,10 +72,42 @@ body {
     background: #0056a3;
 }
 
+/* ========== 顶部栏（新增） ========== */
+#topBar {
+    width: 100%;
+    height: 50px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    border-bottom: 1px solid #ddd;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000; /* 确保它不会被遮挡 */
+}
+
+/* ========== 主要容器调整 ========== */
+#container {
+    display: flex;
+    flex-grow: 1;
+    height: calc(100vh - 50px); /* 顶栏占50px，内容区域填满剩余空间 */
+    margin-top: 50px; /* 避免被顶栏覆盖 */
+}
+
+/* ========== 移除浮动的 Toggle 按钮 ========== */
+#toggleSidebar, #toggleRightBar {
+    position: static;
+    margin: 0 10px;
+}
+
 
 /* ========== 左侧栏 Toggle 按钮（始终固定在分界线） ========== */
 #toggleSidebar {
-    position: absolute;
+    position: static;
     left: 220px; /* 初始状态紧贴左栏 */
     top: 50%;
     transform: translateY(-50%);
@@ -95,7 +127,7 @@ body {
 
 /* ========== 右侧栏 Toggle 按钮（始终固定在分界线） ========== */
 #toggleRightBar {
-    position: absolute;
+    position: static;
     right: 250px; /* 初始状态紧贴右栏 */
     top: 50%;
     transform: translateY(-50%);

@@ -34,6 +34,7 @@ function setActiveFunction(func) {
 }
 
 
+
 // 生成文件夹侧边栏
 function generateSidebar(structure, parentElement = document.getElementById('folderStructure')) {
     parentElement.innerHTML = '';
