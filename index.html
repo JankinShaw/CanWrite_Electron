@@ -9,15 +9,19 @@
 <body>
     <div id="leftBar">
         <button id="toggleSidebar">☰</button>
-        <div id="leftPanel">
-            <button id="loadButton">Load Markdown Folder</button>
-            <p id="filePath">No folder selected.</p>
-            <div id="folderStructure"></div>
+        <div id="functionList">
+            <button id="spreadsheetButton">Spreadsheet</button>
+            <!-- Additional function buttons can be added here -->
         </div>
+        <div id="folderStructure"></div>
     </div>
     <div id="main-content">
-        <h1>Markdown Spreadsheet</h1>
-        <table id="spreadsheet"></table>
+        <div id="spreadsheetSection">
+            <button id="loadButton">Load Markdown Folder</button>
+            <p id="filePath">No folder selected.</p>
+            <h1>Markdown Spreadsheet</h1>
+            <table id="spreadsheet"></table>
+        </div>
     </div>
     <script src="renderer.js"></script>
 </body>

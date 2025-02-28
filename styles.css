@@ -26,8 +26,22 @@ body {
     cursor: pointer;
 }
 
-#leftPanel {
+#functionList {
     margin-top: 10px;
+}
+
+#functionList button {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    background: #e0e0e0;
+    margin-bottom: 5px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+#functionList button:hover {
+    background: #ccc;
 }
 
 #folderStructure div {
@@ -51,6 +65,10 @@ body {
 #main-content {
     flex: 1;
     padding: 20px;
+}
+
+#spreadsheetSection {
+    display: none;
 }
 
 table {

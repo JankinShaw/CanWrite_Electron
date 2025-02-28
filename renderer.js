@@ -2,6 +2,10 @@ document.getElementById('toggleSidebar').addEventListener('click', () => {
     document.getElementById('leftBar').classList.toggle('collapsed');
   });
   
+  document.getElementById('spreadsheetButton').addEventListener('click', () => {
+    setActiveFunction('spreadsheet');
+  });
+  
   document.getElementById('loadButton').addEventListener('click', async () => {
     const folderPath = await window.electronAPI.selectDirectory();
     if (!folderPath) return;
@@ -14,6 +18,10 @@ document.getElementById('toggleSidebar').addEventListener('click', () => {
     const data = await window.electronAPI.readMarkdownFiles(folderPath);
     generateTable(data);
   });
+  
+  function setActiveFunction(func) {
+    document.getElementById('spreadsheetSection').style.display = func === 'spreadsheet' ? 'block' : 'none';
+  }
   
   function generateSidebar(structure, parentElement = document.getElementById('folderStructure')) {
     parentElement.innerHTML = '';
