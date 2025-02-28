@@ -1,3 +1,63 @@
+/* ========== 全局按钮样式（简约 Apple 设计风格） ========== */
+button {
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border: none;
+    border-radius: 10px;  /* Apple 风格的圆角 */
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+    box-shadow: 0px 3px 8px rgba(0, 0, 0, 0.08); /* 轻微的 Apple 风格阴影 */
+}
+
+/* ========== 主要按钮（强调操作，如 Load Markdown） ========== */
+button.primary {
+    background: #007AFF; /* Apple 蓝色 */
+    color: white;
+}
+
+button.primary:hover {
+    background: #005EC2; /* 深色悬停效果 */
+    box-shadow: 0px 5px 12px rgba(0, 122, 255, 0.3);
+}
+
+/* ========== 次要按钮（默认状态，如 Sidebar/Filters 按钮） ========== */
+button.secondary {
+    background: rgba(0, 0, 0, 0.06); /* Apple 低饱和灰色 */
+    color: #333;
+}
+
+button.secondary:hover {
+    background: rgba(0, 0, 0, 0.12); /* 微妙的悬停效果 */
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* ========== 危险按钮（删除、Reset Filters） ========== */
+button.danger {
+    background: #FF3B30; /* Apple 红色 */
+    color: white;
+}
+
+button.danger:hover {
+    background: #D32F2F;
+    box-shadow: 0px 5px 12px rgba(255, 59, 48, 0.3);
+}
+
+/* ========== 透明风格按钮（如 Top Bar 按钮） ========== */
+button.transparent {
+    background: transparent;
+    color: #007AFF;
+}
+
+button.transparent:hover {
+    background: rgba(0, 122, 255, 0.1);
+    box-shadow: 0px 2px 6px rgba(0, 122, 255, 0.2);
+}
+
+
+
+
 /* ========== 全局布局 ========== */
 body {
     font-family: 'Inter', sans-serif;
@@ -88,6 +148,31 @@ body {
     left: 0;
     right: 0;
     z-index: 1000; /* 确保它不会被遮挡 */
+}
+
+/* ========== 按钮样式 ========== */
+#topBar button {
+    background: #0078D4;
+    color: white;
+    border: none;
+    padding: 8px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border-radius: 5px;
+}
+
+#topBar button:hover {
+    background: #005EC2;
+}
+
+/* ========== 顶部栏标题 ========== */
+#topBar h1 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    margin: 0;
+    text-align: center;
+    flex-grow: 1; /* 让标题居中 */
 }
 
 /* ========== 主要容器调整 ========== */

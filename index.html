@@ -10,9 +10,13 @@
 
     <!-- 顶部栏 -->
     <div id="topBar">
-        <button id="toggleSidebar">☰ Toggle Sidebar</button>
-        <h1>CanWrite App</h1>
-        <button id="toggleRightBar">☰ Toggle Filters</button>
+        <!-- 左侧栏 Sidebar 按钮 -->
+        <button id="toggleSidebar" class="secondary">☰ Toggle Sidebar</button>
+
+        <h1>CanWrite App</h1> <!-- 居中的标题 -->
+
+        <!-- 右侧栏 Filter 按钮 -->
+        <button id="toggleRightBar" class="secondary">☰ Toggle Filters</button>
     </div>
 
     <div id="container">
@@ -27,7 +31,7 @@
         <!-- 中间内容区 -->
         <div id="main-content">
             <div id="spreadsheetSection">
-                <button id="loadButton">Load Markdown Folder</button>
+                <button id="loadButton" class="primary">Load Markdown Folder</button>
                 <p id="filePath">No folder selected.</p>
                 <h1>Spreadsheet View</h1>
                 <table id="spreadsheet"></table>
@@ -38,7 +42,7 @@
         <div id="rightBar">
             <h3>Filters</h3>
             <div id="filterContainer"></div>
-            <button id="resetFiltersButton">Reset Filters</button>
+            <button id="resetFiltersButton" class="danger">Reset Filters</button>
 
             <h3>YAML Visibility</h3>
             <div id="yamlVisibilityContainer">
@@ -49,4 +53,5 @@
 
     <script src="renderer.js"></script>
 </body>
+
 </html>
