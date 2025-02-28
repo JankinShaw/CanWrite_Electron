@@ -104,12 +104,14 @@ function createCell(text) {
 }
 
 // **解析所有 YAML 数据并创建筛选器**
+// **解析所有 YAML 数据并创建筛选器** (modified for multi-select)
 function updateFilters(data) {
     const filterContainer = document.getElementById('filterContainer');
-    filterContainer.innerHTML = '';
+    filterContainer.innerHTML = ''; // 清空筛选器容器
 
     const metadataMap = new Map();
 
+    // 将文件元数据收集到 map 中
     data.forEach(file => {
         Object.keys(file.metadata).forEach(key => {
             if (!metadataMap.has(key)) {
@@ -125,35 +127,38 @@ function updateFilters(data) {
     });
 
     metadataMap.forEach((values, key) => {
-        // ✅ Wrap each filter in a div for proper line break
+        // 包装每个过滤器为 div
         const filterWrapper = document.createElement('div');
-        filterWrapper.classList.add('filter-item');  // ✅ Optional: Add class for styling
-    
+        filterWrapper.classList.add('filter-item');  // 添加可选样式类
+
         const label = document.createElement('label');
         label.for = key;
-        label.textContent = `${key}:`;  
+        label.textContent = `${key}:`;
         filterWrapper.appendChild(label);
-    
+
         const select = document.createElement('select');
         select.id = `filter-${key}`;
         select.dataset.filterKey = key;
-        select.innerHTML = '<option value="">-- Select --</option>';
-    
+        select.setAttribute("multiple", true);  // 启用多选
+
+        // 为每个可选项创建 option 元素
         values.forEach(value => {
             const option = document.createElement('option');
             option.value = value;
             option.textContent = value;
             select.appendChild(option);
         });
-    
-        select.addEventListener('change', applyFilters);
+
+        select.addEventListener('change', applyFilters);  // 监听筛选事件
         filterWrapper.appendChild(select);
-    
-        // ✅ Append the wrapper to ensure each item is on a new line
+
+        // 将包装器添加到筛选器容器中
         filterContainer.appendChild(filterWrapper);
     });
-    
 }
+
+
+
 
 // **YAML 可见性控制**
 function updateYamlVisibilityControls(data) {
@@ -204,15 +209,17 @@ function updateTableVisibility() {
 }
 
 // **应用筛选逻辑**
+// **应用筛选逻辑 (modified for multi-select)**
 function applyFilters() {
     const filters = document.querySelectorAll('#filterContainer select');
     const activeFilters = {};
 
     filters.forEach(select => {
         const key = select.dataset.filterKey;
-        const value = select.value;
-        if (value) {
-            activeFilters[key] = value;
+        const selectedValues = Array.from(select.selectedOptions).map(option => option.value);  // 获取所有选中的选项
+
+        if (selectedValues.length > 0) {
+            activeFilters[key] = selectedValues;  // 保存每个筛选器的选中值
         }
     });
 
@@ -220,15 +227,24 @@ function applyFilters() {
     if (!folderPath) return;
 
     window.electronAPI.readMarkdownFiles(folderPath).then(data => {
+        // 按照多个选中值进行筛选
         let filteredData = data.filter(file => {
             return Object.keys(activeFilters).every(key => {
                 const fileValue = file.metadata[key];
-                return Array.isArray(fileValue) ? fileValue.includes(activeFilters[key]) : fileValue === activeFilters[key];
+
+                // 如果是数组类型的值，检查是否有任何一个选中的值存在
+                if (Array.isArray(fileValue)) {
+                    return activeFilters[key].some(val => fileValue.includes(val));  // 检查是否包含任何一个选中的值
+                } else {
+                    return activeFilters[key].includes(fileValue);  // 对于单值，直接比较
+                }
             });
         });
         generateTable(filteredData);
     });
 }
+
+
 
 // **监听 Reset Filters 按钮**
 document.getElementById('resetFiltersButton').addEventListener('click', resetFilters);

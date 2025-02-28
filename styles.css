@@ -256,6 +256,17 @@ body {
 }
 
 
+/* Filter dropdown styling for multi-select */
+#filterContainer select[multiple] {
+    width: 100%;
+    padding: 8px 12px;
+    font-size: 14px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    height: auto;  /* Let the dropdown expand to show options */
+    max-height: 200px;  /* Add a max-height for large lists */
+    overflow-y: auto;  /* Add scroll when the list is long */
+}
 
 
 
