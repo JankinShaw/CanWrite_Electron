@@ -1,87 +1,122 @@
+/* ========== 全局样式 ========== */
 body {
-    display: flex;
-    font-family: Arial, sans-serif;
+    font-family: 'Inter', 'IBM Plex Sans', sans-serif;
+    background-color: #f7f7f7;
+    color: #333;
     margin: 0;
-}
-
-#leftBar {
-    width: 250px;
-    padding: 10px;
-    background: #f4f4f4;
+    padding: 0;
+    display: flex;
     height: 100vh;
-    overflow-y: auto;
+}
+
+/* ========== 左侧 Sidebar ========== */
+#leftBar {
+    width: 220px;
+    background: white;
+    border-right: 1px solid #ddd;
+    padding: 20px;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     transition: width 0.3s ease;
+    box-shadow: 2px 0 5px rgba(0, 0, 0, 0.05);
 }
 
-#leftBar.collapsed {
-    width: 50px;
-}
-
-#toggleSidebar {
+#leftBar button {
     width: 100%;
-    padding: 10px;
-    font-size: 20px;
-    background: #ddd;
+    background: none;
     border: none;
+    font-size: 16px;
+    padding: 12px;
+    text-align: left;
     cursor: pointer;
+    font-weight: 500;
+    border-radius: 5px;
 }
 
-#functionList {
-    margin-top: 10px;
+#leftBar button:hover {
+    background-color: #f0f0f0;
 }
 
-#functionList button {
-    width: 100%;
-    padding: 10px;
-    border: none;
-    background: #e0e0e0;
-    margin-bottom: 5px;
-    cursor: pointer;
-    transition: background 0.2s;
-}
-
-#functionList button:hover {
-    background: #ccc;
-}
-
-#folderStructure div {
-    padding: 8px;
-    cursor: pointer;
-}
-
-#folderStructure .folder {
-    font-weight: bold;
-}
-
-#folderStructure .sub-folder {
-    padding-left: 15px;
-}
-
-#folderStructure div.hover {
-    background-color: rgba(0, 0, 0, 0.1);
-    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
-}
-
+/* ========== 主内容区 ========== */
 #main-content {
-    flex: 1;
+    flex-grow: 1;
     padding: 20px;
 }
 
+/* ========== Spreadsheet 样式 ========== */
 #spreadsheetSection {
-    display: none;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 10px rgba(0, 0, 0, 0.1);
 }
 
-table {
-    width: 100%;
-    border-collapse: collapse;
+/* ========== 筛选器样式 ========== */
+#filterContainer {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
 }
 
-th, td {
-    border: 1px solid #ddd;
+select {
     padding: 8px;
+    font-size: 14px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+    width: 200px;
+    background: white;
+    cursor: pointer;
 }
 
-th {
-    background: #333;
+select:focus {
+    border-color: #0078D4;
+    outline: none;
+}
+
+/* ========== 按钮美化 ========== */
+button {
+    cursor: pointer;
+    border: none;
+    font-size: 14px;
+    padding: 10px 15px;
+    border-radius: 6px;
+    transition: background 0.2s ease-in-out;
+}
+
+#resetFiltersButton {
+    background-color: #d9534f;
     color: white;
+}
+
+#resetFiltersButton:hover {
+    background-color: #c9302c;
+}
+
+#loadButton {
+    background-color: #0078D4;
+    color: white;
+}
+
+#loadButton:hover {
+    background-color: #0056a3;
+}
+
+/* ========== YAML 可见性设置 ========== */
+#yamlVisibilityContainer {
+    margin-top: 15px;
+    padding: 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: #f9f9f9;
+}
+
+#yamlVisibilityContainer strong {
+    font-weight: 600;
+}
+
+#yamlVisibilityOptions {
+    margin-top: 5px;
 }
