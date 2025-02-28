@@ -1,5 +1,5 @@
 {
-  "name": "electron-quick-start",
+  "name": "skriva",
   "version": "1.0.0",
   "description": "A minimal Electron application",
   "main": "main.js",
@@ -17,7 +17,8 @@
   "author": "GitHub",
   "license": "CC0-1.0",
   "devDependencies": {
-    "electron": "^34.3.0"
+    "electron": "^34.3.0",
+    "electron-builder": "^25.1.8"
   },
   "dependencies": {
     "gray-matter": "^4.0.3"
