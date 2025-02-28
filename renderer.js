@@ -72,41 +72,42 @@ function generateSidebar(structure, parentElement = document.getElementById('fol
 }
 
 // 生成表格数据
+
+// 生成表格数据
+// 生成表格数据
 function generateTable(data) {
     const table = document.getElementById("spreadsheet");
-    table.innerHTML = ""; // 清空表格
+    table.innerHTML = "";
 
     if (data.length === 0) {
         table.innerHTML = '<p>No Markdown files found.</p>';
         return;
     }
 
-    // 获取用户选择的 YAML 可见性字段
     const visibleFields = getVisibleYamlFields();
     if (visibleFields.length === 0) {
         showTemporaryAlert("At least one YAML field must be selected.");
         return;
     }
 
-    // 创建表头
     const headerRow = document.createElement("tr");
-    visibleFields.forEach(header => {
+    headerRow.style.backgroundColor = "#f0f0f0"; // 表头使用固定的浅灰色
+    visibleFields.forEach((header) => {
         const th = document.createElement("th");
-
-        // 转换首字母大写
-        const formattedHeader = header.charAt(0).toUpperCase() + header.slice(1);
-        th.textContent = formattedHeader;
-
+        th.textContent = header.charAt(0).toUpperCase() + header.slice(1);
         headerRow.appendChild(th);
     });
     table.appendChild(headerRow);
 
-    // 创建表格内容
-    data.forEach(file => {
+    data.forEach((file, rowIndex) => {
         const row = document.createElement("tr");
-        visibleFields.forEach(key => {
-            row.appendChild(createCell(file.metadata[key] || ""));
+        row.style.backgroundColor = rowIndex % 2 === 0 ? "#ffffff" : "#f9f9f9"; // 纯粹隔行交替颜色
+
+        visibleFields.forEach((key) => {
+            const cell = createCell(file.metadata[key] || "");
+            row.appendChild(cell);
         });
+
         table.appendChild(row);
     });
 }
