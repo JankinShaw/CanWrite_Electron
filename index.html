@@ -1,17 +1,16 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CanWrite App</title>
     <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
+
     <!-- 左侧 Sidebar -->
     <div id="leftBar">
-        <button id="toggleSidebar">☰</button>
+        <button id="toggleSidebar">☰ Toggle Sidebar</button>
         <div id="functionList">
             <button id="spreadsheetButton">Spreadsheet</button>
         </div>
@@ -20,10 +19,10 @@
 
     <!-- 中间内容区 -->
     <div id="main-content">
+        <button id="toggleRightBar" class="toggle-button">☰ Toggle Filters</button> <!-- 右侧栏按钮 -->
         <div id="spreadsheetSection">
             <button id="loadButton">Load Markdown Folder</button>
             <p id="filePath">No folder selected.</p>
-
             <h1>Spreadsheet View</h1>
             <table id="spreadsheet"></table>
         </div>
@@ -43,5 +42,4 @@
 
     <script src="renderer.js"></script>
 </body>
-
 </html>

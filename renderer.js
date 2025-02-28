@@ -1,8 +1,12 @@
+// 左侧栏 Toggle 按钮
 document.getElementById('toggleSidebar').addEventListener('click', () => {
     document.getElementById('leftBar').classList.toggle('collapsed');
 });
 
-
+// 右侧栏 Toggle 按钮
+document.getElementById('toggleRightBar').addEventListener('click', () => {
+    document.getElementById('rightBar').classList.toggle('collapsed');
+});
 
 document.getElementById('spreadsheetButton').addEventListener('click', () => {
     setActiveFunction('spreadsheet');
@@ -28,6 +32,7 @@ document.getElementById('loadButton').addEventListener('click', async () => {
 function setActiveFunction(func) {
     document.getElementById('spreadsheetSection').style.display = func === 'spreadsheet' ? 'block' : 'none';
 }
+
 
 // 生成文件夹侧边栏
 function generateSidebar(structure, parentElement = document.getElementById('folderStructure')) {
