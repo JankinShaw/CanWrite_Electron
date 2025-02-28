@@ -105,36 +105,57 @@ body {
 }
 
 /* ========== 表格样式优化 ========== */
+/* ========== 表格整体样式 ========== */
 #spreadsheet {
     width: 100%;
+    max-width: 100%;
     border-collapse: collapse;
     font-size: 16px;
-    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+    font-family: 'Inter', sans-serif;
+    background: white;
     border-radius: 8px;
     overflow: hidden;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
 }
 
+/* ========== 表头样式 ========== */
 #spreadsheet thead th {
-    background-color: #f7f7f7;
+    background-color: #f8f9fa;  /* 浅灰色表头 */
     font-weight: 700;
     text-align: left;
-    padding: 12px;
-    border-bottom: 2px solid #e0e0e0;
-    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.05);
+    padding: 14px;
+    border-bottom: 2px solid #dee2e6;
+    font-family: 'Merriweather', serif; /* 学术风 */
 }
 
+/* ========== 表格行样式 ========== */
+#spreadsheet tbody tr {
+    border-bottom: 1px solid #dee2e6; /* 行底部浅色边框 */
+}
+
+/* ========== 单元格样式 ========== */
+#spreadsheet tbody td {
+    padding: 12px;
+    border-bottom: 1px solid #e0e0e0;
+}
+
+/* ========== 悬停效果 ========== */
+#spreadsheet tbody tr:hover {
+    background-color: #f1f3f5; /* 浅灰色 hover 效果 */
+    transition: background 0.2s ease-in-out;
+}
+
+/* ========== 左侧行标签（如果有） ========== */
 #spreadsheet tbody th {
     background-color: #f7f7f7;
     font-weight: 600;
-    padding: 10px;
+    padding: 12px;
     text-align: left;
-    width: 150px;
-    border-bottom: 1px solid #e0e0e0;
+    width: 160px;
     border-right: 2px solid #e0e0e0;
-    box-shadow: -2px 0px 5px rgba(0, 0, 0, 0.05);
 }
 
-#spreadsheet tbody td {
-    padding: 10px;
-    border-bottom: 1px solid #e0e0e0;
+/* ========== 让表格的最后一行没有多余的底部线条 ========== */
+#spreadsheet tbody tr:last-child td {
+    border-bottom: none;
 }
