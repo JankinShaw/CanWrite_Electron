@@ -17,7 +17,6 @@ document.getElementById('loadButton').addEventListener('click', async () => {
 
   const data = await window.electronAPI.readMarkdownFiles(folderPath);
   
-  // 解析 YAML 结构并创建所有筛选器和可见性切换
   updateFilters(data);
   updateYamlVisibilityControls(data);
 
@@ -62,9 +61,14 @@ function generateTable(data) {
 
   // 获取用户选择的 YAML 可见性字段
   const visibleFields = getVisibleYamlFields();
+  
+  if (visibleFields.length === 0) {
+      showTemporaryAlert("At least one YAML field must be selected.");
+      return;
+  }
 
   const headerRow = document.createElement('tr');
-  ['Filename', ...visibleFields].forEach(header => {
+  visibleFields.forEach(header => {
       const th = document.createElement('th');
       th.textContent = header;
       headerRow.appendChild(th);
@@ -73,7 +77,6 @@ function generateTable(data) {
 
   data.forEach(file => {
       const row = document.createElement('tr');
-      row.appendChild(createCell(file.filename));
       visibleFields.forEach(key => {
           row.appendChild(createCell(file.metadata[key] || ""));
       });
@@ -91,11 +94,10 @@ function createCell(text) {
 // **解析所有 YAML 数据并创建筛选器**
 function updateFilters(data) {
   const filterContainer = document.getElementById('filterContainer');
-  filterContainer.innerHTML = ''; // 清空旧筛选器
+  filterContainer.innerHTML = '';
 
-  const metadataMap = new Map(); // key: metadata 名称, value: Set(所有可能的值)
+  const metadataMap = new Map();
 
-  // 遍历所有 Markdown 文件，提取 YAML 元数据
   data.forEach(file => {
       Object.keys(file.metadata).forEach(key => {
           if (!metadataMap.has(key)) {
@@ -103,14 +105,13 @@ function updateFilters(data) {
           }
           const value = file.metadata[key];
           if (Array.isArray(value)) {
-              value.forEach(v => metadataMap.get(key).add(v)); // 多个值展开
+              value.forEach(v => metadataMap.get(key).add(v));
           } else {
               metadataMap.get(key).add(value);
           }
       });
   });
 
-  // 遍历 metadataMap，为每个元数据字段创建一个筛选器
   metadataMap.forEach((values, key) => {
       const label = document.createElement('label');
       label.for = key;
@@ -120,7 +121,7 @@ function updateFilters(data) {
       const select = document.createElement('select');
       select.id = `filter-${key}`;
       select.dataset.filterKey = key;
-      select.innerHTML = '<option value="">-- Select --</option>'; // 默认选项
+      select.innerHTML = '<option value="">-- Select --</option>';
 
       values.forEach(value => {
           const option = document.createElement('option');
@@ -137,7 +138,7 @@ function updateFilters(data) {
 // **YAML 可见性控制**
 function updateYamlVisibilityControls(data) {
   const yamlVisibilityContainer = document.getElementById('yamlVisibilityOptions');
-  yamlVisibilityContainer.innerHTML = ''; // 清空旧选项
+  yamlVisibilityContainer.innerHTML = '';
 
   const metadataKeys = new Set();
   data.forEach(file => {
@@ -150,7 +151,7 @@ function updateYamlVisibilityControls(data) {
 
       const checkbox = document.createElement('input');
       checkbox.type = 'checkbox';
-      checkbox.checked = true; // 默认所有 YAML 字段可见
+      checkbox.checked = true;
       checkbox.dataset.yamlKey = key;
       checkbox.addEventListener('change', updateTableVisibility);
 
@@ -167,6 +168,13 @@ function getVisibleYamlFields() {
 
 // **更新表格可见性**
 function updateTableVisibility() {
+  const visibleFields = getVisibleYamlFields();
+  
+  if (visibleFields.length === 0) {
+      showTemporaryAlert("At least one YAML field must be selected.");
+      return;
+  }
+
   const folderPath = document.getElementById('filePath').innerText.replace('Selected: ', '');
   if (!folderPath) return;
 
@@ -202,20 +210,34 @@ function applyFilters() {
   });
 }
 
-// 监听 Reset Filters 按钮
+// **监听 Reset Filters 按钮**
 document.getElementById('resetFiltersButton').addEventListener('click', resetFilters);
 
 function resetFilters() {
-    // 清空所有 select 筛选器
-    document.querySelectorAll('#filterContainer select').forEach(select => {
-        select.value = "";
-    });
+    document.querySelectorAll('#filterContainer select').forEach(select => select.value = "");
 
-    // 重新加载所有 Markdown 数据
     const folderPath = document.getElementById('filePath').innerText.replace('Selected: ', '');
     if (!folderPath) return;
 
-    window.electronAPI.readMarkdownFiles(folderPath).then(data => {
-        generateTable(data);
-    });
+    window.electronAPI.readMarkdownFiles(folderPath).then(data => generateTable(data));
+}
+
+// **弹出临时警告**
+function showTemporaryAlert(message) {
+    const alertBox = document.createElement('div');
+    alertBox.textContent = message;
+    alertBox.style.position = 'fixed';
+    alertBox.style.top = '20px';
+    alertBox.style.left = '50%';
+    alertBox.style.transform = 'translateX(-50%)';
+    alertBox.style.backgroundColor = 'red';
+    alertBox.style.color = 'white';
+    alertBox.style.padding = '10px 20px';
+    alertBox.style.borderRadius = '5px';
+    alertBox.style.zIndex = '1000';
+    document.body.appendChild(alertBox);
+
+    setTimeout(() => {
+        document.body.removeChild(alertBox);
+    }, 2000);
 }
