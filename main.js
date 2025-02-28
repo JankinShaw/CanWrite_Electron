@@ -1,4 +1,3 @@
-/* main.js */
 const { app, BrowserWindow, dialog, ipcMain } = require('electron');
 const path = require('path');
 const fs = require('fs');
@@ -59,4 +58,10 @@ ipcMain.handle('read-markdown-files', async (_, folderPath) => {
 
   const files = getAllMarkdownFiles(folderPath);
   return files.map(filePath => ({ filename: path.basename(filePath), ...parseMarkdown(filePath) }));
+});
+
+ipcMain.handle('filter-by-tag', async (_, folderPath, selectedTag) => {
+  const files = await ipcMain.handle('read-markdown-files', null, folderPath);
+  const filteredFiles = files.filter(file => file.metadata.tags && file.metadata.tags.includes(selectedTag));
+  return filteredFiles;
 });

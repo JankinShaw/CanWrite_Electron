@@ -6,6 +6,15 @@ document.getElementById('toggleSidebar').addEventListener('click', () => {
     setActiveFunction('spreadsheet');
   });
   
+  document.getElementById('tagFilter').addEventListener('change', async (event) => {
+    const folderPath = document.getElementById('filePath').innerText.replace('Selected: ', '');
+    const selectedTag = event.target.value;
+    if (!folderPath || !selectedTag) return;
+  
+    const filteredData = await window.electronAPI.filterByTag(folderPath, selectedTag);
+    generateTable(filteredData);
+  });
+  
   document.getElementById('loadButton').addEventListener('click', async () => {
     const folderPath = await window.electronAPI.selectDirectory();
     if (!folderPath) return;
