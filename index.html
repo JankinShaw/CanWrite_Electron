@@ -36,6 +36,16 @@
         #resetFiltersButton:hover {
             background-color: #c9302c;
         }
+        #yamlVisibilityContainer {
+            margin-top: 10px;
+            padding: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            background: #f9f9f9;
+        }
+        #yamlVisibilityContainer label {
+            margin-right: 10px;
+        }
     </style>
 </head>
 <body>
@@ -56,6 +66,12 @@
 
             <!-- Reset Filters 按钮 -->
             <button id="resetFiltersButton">Reset Filters</button>
+
+            <!-- YAML 可见性开关 -->
+            <div id="yamlVisibilityContainer">
+                <strong>Toggle YAML Visibility:</strong>
+                <div id="yamlVisibilityOptions"></div>
+            </div>
 
             <h1>Spreadsheet View</h1>
             <table id="spreadsheet"></table>
