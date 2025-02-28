@@ -244,3 +244,10 @@ body {
 #spreadsheet tbody tr:last-child td {
     border-bottom: none;
 }
+
+/* ✅ Ensure each filter appears on a new line with spacing */
+.filter-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 10px;  /* Add spacing between filters */
+}

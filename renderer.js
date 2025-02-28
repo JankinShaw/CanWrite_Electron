@@ -125,26 +125,34 @@ function updateFilters(data) {
     });
 
     metadataMap.forEach((values, key) => {
+        // ✅ Wrap each filter in a div for proper line break
+        const filterWrapper = document.createElement('div');
+        filterWrapper.classList.add('filter-item');  // ✅ Optional: Add class for styling
+    
         const label = document.createElement('label');
         label.for = key;
-        label.textContent = `Filter by ${key}:`;
-        filterContainer.appendChild(label);
-
+        label.textContent = `${key}:`;  
+        filterWrapper.appendChild(label);
+    
         const select = document.createElement('select');
         select.id = `filter-${key}`;
         select.dataset.filterKey = key;
         select.innerHTML = '<option value="">-- Select --</option>';
-
+    
         values.forEach(value => {
             const option = document.createElement('option');
             option.value = value;
             option.textContent = value;
             select.appendChild(option);
         });
-
+    
         select.addEventListener('change', applyFilters);
-        filterContainer.appendChild(select);
+        filterWrapper.appendChild(select);
+    
+        // ✅ Append the wrapper to ensure each item is on a new line
+        filterContainer.appendChild(filterWrapper);
     });
+    
 }
 
 // **YAML 可见性控制**
