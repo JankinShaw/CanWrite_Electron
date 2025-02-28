@@ -277,3 +277,33 @@ body {
     flex-direction: column;
     margin-bottom: 10px;  /* Add spacing between filters */
 }
+
+
+.folder-heading {
+    font-weight: bold;
+    font-size: 1.1em;
+    margin-top: 15px;
+    margin-bottom: 5px;
+    text-transform: uppercase; /* 确保大写显示 */
+    color: #333;
+}
+
+.folder-content {
+    margin-left: 20px; /* 缩进显示文件和子文件夹 */
+    padding-left: 10px;
+    border-left: 2px solid #ddd; /* 可选：添加左侧边框以示层次 */
+}
+
+.file-item {
+    padding: 5px;
+    cursor: pointer;
+    border-bottom: 1px solid #ddd;
+}
+
+.file-item:hover {
+    background-color: #e0e0e0;
+}
+
+.sub-folder {
+    margin-left: 20px; /* 可选：保持子文件夹缩进一致 */
+}
