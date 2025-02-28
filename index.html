@@ -34,14 +34,12 @@
             <button id="loadButton">Load Markdown Folder</button>
             <p id="filePath">No folder selected.</p>
             
-            <!-- 添加 Tag 筛选器 -->
-            <label for="tagFilter">Filter by Tag:</label>
-            <select id="tagFilter">
-                <option value="">-- Select Tag --</option>
-            </select>
-
-            <h1>Markdown Spreadsheet</h1>
+            <!-- 筛选器容器，自动填充筛选选项 -->
+            <div id="filterContainer"></div>
+        
+            <h1>Spreadsheet View</h1>
             <table id="spreadsheet"></table>
+       
         </div>
     </div>
     <script src="renderer.js"></script>

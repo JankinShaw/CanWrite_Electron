@@ -17,8 +17,8 @@ document.getElementById('loadButton').addEventListener('click', async () => {
 
   const data = await window.electronAPI.readMarkdownFiles(folderPath);
   
-  // 解析所有 Markdown 文件的 tags 并填充筛选器
-  updateTagFilter(data);
+  // 解析 YAML 结构并创建所有筛选器
+  updateFilters(data);
 
   generateTable(data);
 });
@@ -84,37 +84,75 @@ function createCell(text) {
   return td;
 }
 
-// 解析所有 tags 并填充筛选器
-function updateTagFilter(data) {
-  const tagSet = new Set();
+// **解析所有 YAML 数据并创建筛选器**
+function updateFilters(data) {
+  const filterContainer = document.getElementById('filterContainer');
+  filterContainer.innerHTML = ''; // 清空旧筛选器
 
-  // 遍历所有 Markdown 文件，提取 YAML 中的 tags
+  const metadataMap = new Map(); // key: metadata 名称, value: Set(所有可能的值)
+
+  // 遍历所有 Markdown 文件，提取 YAML 元数据
   data.forEach(file => {
-      if (file.metadata.tags && Array.isArray(file.metadata.tags)) {
-          file.metadata.tags.forEach(tag => tagSet.add(tag));
+      Object.keys(file.metadata).forEach(key => {
+          if (!metadataMap.has(key)) {
+              metadataMap.set(key, new Set());
+          }
+          const value = file.metadata[key];
+          if (Array.isArray(value)) {
+              value.forEach(v => metadataMap.get(key).add(v)); // 多个值展开
+          } else {
+              metadataMap.get(key).add(value);
+          }
+      });
+  });
+
+  // 遍历 metadataMap，为每个元数据字段创建一个筛选器
+  metadataMap.forEach((values, key) => {
+      const label = document.createElement('label');
+      label.for = key;
+      label.textContent = `Filter by ${key}:`;
+      filterContainer.appendChild(label);
+
+      const select = document.createElement('select');
+      select.id = `filter-${key}`;
+      select.dataset.filterKey = key;
+      select.innerHTML = '<option value="">-- Select --</option>'; // 默认选项
+
+      values.forEach(value => {
+          const option = document.createElement('option');
+          option.value = value;
+          option.textContent = value;
+          select.appendChild(option);
+      });
+
+      select.addEventListener('change', applyFilters);
+      filterContainer.appendChild(select);
+  });
+}
+
+// **应用筛选逻辑**
+function applyFilters() {
+  const filters = document.querySelectorAll('#filterContainer select');
+  const activeFilters = {};
+
+  filters.forEach(select => {
+      const key = select.dataset.filterKey;
+      const value = select.value;
+      if (value) {
+          activeFilters[key] = value;
       }
   });
 
-  const tagFilter = document.getElementById('tagFilter');
-  tagFilter.innerHTML = '<option value="">-- Select Tag --</option>';
+  const folderPath = document.getElementById('filePath').innerText.replace('Selected: ', '');
+  if (!folderPath) return;
 
-  tagSet.forEach(tag => {
-      const option = document.createElement('option');
-      option.value = tag;
-      option.textContent = tag;
-      tagFilter.appendChild(option);
-  });
-
-  // 添加事件监听器：当用户选择 tag 时，过滤 Markdown 文件
-  tagFilter.addEventListener('change', async (event) => {
-      const selectedTag = event.target.value;
-      if (!selectedTag) {
-          generateTable(data);
-          return;
-      }
-
-      // 过滤出包含该 tag 的 Markdown 文件
-      const filteredData = data.filter(file => file.metadata.tags && file.metadata.tags.includes(selectedTag));
+  window.electronAPI.readMarkdownFiles(folderPath).then(data => {
+      let filteredData = data.filter(file => {
+          return Object.keys(activeFilters).every(key => {
+              const fileValue = file.metadata[key];
+              return Array.isArray(fileValue) ? fileValue.includes(activeFilters[key]) : fileValue === activeFilters[key];
+          });
+      });
       generateTable(filteredData);
   });
 }
