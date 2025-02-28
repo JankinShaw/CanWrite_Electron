@@ -176,6 +176,7 @@ function updateFilters(data) {
 
 
 // **YAML 可见性控制**
+// YAML 可见性控制
 function updateYamlVisibilityControls(data) {
     const yamlVisibilityContainer = document.getElementById('yamlVisibilityOptions');
     yamlVisibilityContainer.innerHTML = '';
@@ -186,6 +187,7 @@ function updateYamlVisibilityControls(data) {
     });
 
     metadataKeys.forEach(key => {
+        const wrapper = document.createElement('div'); // 新增 wrapper div 确保每项新起一行
         const label = document.createElement('label');
         label.textContent = key;
 
@@ -196,7 +198,8 @@ function updateYamlVisibilityControls(data) {
         checkbox.addEventListener('change', updateTableVisibility);
 
         label.prepend(checkbox);
-        yamlVisibilityContainer.appendChild(label);
+        wrapper.appendChild(label); // 将 label 放入 wrapper
+        yamlVisibilityContainer.appendChild(wrapper); // 将 wrapper 放入容器
     });
 }
 
