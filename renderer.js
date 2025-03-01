@@ -51,21 +51,31 @@ function generateTable(data) {
         return;
     }
 
-    // Dynamically determine which YAML fields are present in the current filtered data
+    // Filter out files where all YAML values are null, empty, or missing
+    const filteredData = data.filter(file => {
+        return Object.values(file.metadata).some(value => value !== null && value !== "" && value !== undefined);
+    });
+
+    if (filteredData.length === 0) {
+        table.innerHTML = '<p>No valid Markdown files with YAML data.</p>';
+        return;
+    }
+
+    // Determine only YAML fields that exist in the filtered dataset
     const availableFields = new Set();
-    data.forEach(file => {
+    filteredData.forEach(file => {
         Object.keys(file.metadata).forEach(key => availableFields.add(key));
     });
 
-    const visibleFields = Array.from(availableFields); // Convert set to array
+    const visibleFields = Array.from(availableFields);
     if (visibleFields.length === 0) {
         showTemporaryAlert("No common YAML fields available for selected files.");
         return;
     }
 
-    // Create table header with dynamically determined fields
+    // Create table header
     const headerRow = document.createElement("tr");
-    headerRow.style.backgroundColor = "#f0f0f0"; // 表头使用固定的浅灰色
+    headerRow.style.backgroundColor = "#f0f0f0"; 
     visibleFields.forEach((header) => {
         const th = document.createElement("th");
         th.textContent = header.charAt(0).toUpperCase() + header.slice(1);
@@ -73,13 +83,13 @@ function generateTable(data) {
     });
     table.appendChild(headerRow);
 
-    // Populate table rows
-    data.forEach((file, rowIndex) => {
+    // Populate table with filtered data
+    filteredData.forEach((file, rowIndex) => {
         const row = document.createElement("tr");
-        row.style.backgroundColor = rowIndex % 2 === 0 ? "#ffffff" : "#f9f9f9"; // 纯粹隔行交替颜色
+        row.style.backgroundColor = rowIndex % 2 === 0 ? "#ffffff" : "#f9f9f9";
 
         visibleFields.forEach((key) => {
-            const cell = createCell(file.metadata[key] || ""); // Empty if field is not in the file
+            const cell = createCell(file.metadata[key] || ""); 
             row.appendChild(cell);
         });
 
