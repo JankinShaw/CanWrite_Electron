@@ -35,45 +35,14 @@ function setActiveFunction(func) {
 
 
 
-// 生成文件夹侧边栏
 
+
+// 生成文件夹侧边栏 (已移除目录显示)
 function generateSidebar(structure, parentElement = document.getElementById('folderStructure')) {
-    parentElement.innerHTML = ''; // 清空父元素内容
-
-    structure.forEach(item => {
-        if (item.type === 'folder') {
-            // 为文件夹创建标题（大写）
-            const folderHeading = document.createElement('div');
-            folderHeading.textContent = item.name.toUpperCase(); // 转换为大写
-            folderHeading.classList.add('folder-heading'); // 添加样式类
-
-            parentElement.appendChild(folderHeading);
-
-            // 为文件夹创建子容器，放置文件和子文件夹
-            const folderContent = document.createElement('div');
-            folderContent.classList.add('folder-content'); // 添加样式类，用于缩进
-            parentElement.appendChild(folderContent);
-
-            // 递归生成子项（子文件夹和文件）
-            if (item.children && item.children.length > 0) {
-                generateSidebar(item.children, folderContent);
-            }
-        } else if (item.type === 'file') {
-            // 为文件创建子项
-            const fileItem = document.createElement('div');
-            fileItem.textContent = item.name; // 文件名保持原样
-            fileItem.classList.add('file-item'); // 添加样式类
-            fileItem.addEventListener('mouseenter', () => fileItem.classList.add('hover'));
-            fileItem.addEventListener('mouseleave', () => fileItem.classList.remove('hover'));
-
-            parentElement.appendChild(fileItem);
-        }
-    });
+    parentElement.innerHTML = ''; // 确保左侧栏为空，移除所有目录内容
 }
 
-// 生成表格数据
 
-// 生成表格数据
 // 生成表格数据
 function generateTable(data) {
     const table = document.getElementById("spreadsheet");

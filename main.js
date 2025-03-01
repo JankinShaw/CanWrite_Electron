@@ -32,14 +32,8 @@ ipcMain.handle('select-directory', async () => {
   return filePaths[0];
 });
 
-ipcMain.handle('read-folder-structure', async (_, folderPath) => {
-  function getFolderStructure(dir) {
-    return fs.readdirSync(dir, { withFileTypes: true }).map(entry => {
-      const fullPath = path.join(dir, entry.name);
-      return entry.isDirectory() ? { name: entry.name, type: 'folder', children: getFolderStructure(fullPath) } : { name: entry.name, type: 'file' };
-    });
-  }
-  return getFolderStructure(folderPath);
+ipcMain.handle('read-folder-structure', async () => {
+  return []; // Return an empty array instead of actual folder structure
 });
 
 ipcMain.handle('read-markdown-files', async (_, folderPath) => {
