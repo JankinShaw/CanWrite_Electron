@@ -1,43 +1,20 @@
-/* Load Crimson Pro (Regular) */
-@font-face {
-    font-family: 'CrimsonPro';
-    src: url('./assets/fonts/CrimsonPro-VariableFont_wght.ttf') format('truetype');
-    font-weight: normal;
-    font-style: normal;
-}
-
-/* Load Crimson Pro (Italic) */
-@font-face {
-    font-family: 'CrimsonPro';
-    src: url('./assets/fonts/CrimsonPro-Italic-VariableFont_wght.ttf') format('truetype');
-    font-weight: normal;
-    font-style: italic;
-}
-
-/* Load DFP BiaoKaiShu (Chinese Font) */
+/* Load DFP BiaoKaiShu (Only Font Used) */
 @font-face {
     font-family: 'DFPBiaoKaiShu';
-    src: url('./assets/fonts/DFPBiaoKaiShu-B5.ttf') format('truetype');
+    src: url('/Users/jankin/1_Projects/CanWrite_electron/CanWrite_Electron/assets/fonts/DFPBiaoKaiShu-B5.ttf') format('truetype');
     font-weight: normal;
     font-style: normal;
 }
 
-/* Default: Use CrimsonPro unless dynamically changed */
+/* Set this as the ONLY font for the entire app */
 body {
-    font-family: 'CrimsonPro', sans-serif;
+    font-family: 'DFPBiaoKaiShu', sans-serif !important;
 }
 
-/* Italic styling */
-em, i {
-    font-family: 'CrimsonPro', sans-serif;
-    font-style: italic;
+/* Ensure all text uses this font */
+* {
+    font-family: 'DFPBiaoKaiShu', sans-serif !important;
 }
-
-/* Ensure elements containing Chinese text are styled correctly */
-.chinese-text {
-    font-family: 'DFPBiaoKaiShu', sans-serif;
-}
-
 
 /* ========== 全局按钮样式（简约 Apple 设计风格） ========== */
 button {

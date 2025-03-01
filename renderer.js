@@ -299,36 +299,11 @@ function showTemporaryAlert(message) {
         document.body.removeChild(alertBox);
     }, 2000);
 }
-function detectTextLanguageAndApplyFont() {
-    const textBlocks = document.querySelectorAll("#main-content p, #main-content div, #main-content span, #main-content td"); 
-    textBlocks.forEach(block => {
-        const text = block.innerText.trim();
-        if (!text) return;
 
-        // Determine whether text is mostly Chinese or English
-        const isChinese = isMostlyChinese(text);
 
-        if (isChinese) {
-            block.style.fontFamily = "'DFPBiaoKaiShu', sans-serif"; // Apply Chinese font
-        } else {
-            block.style.fontFamily = "'CrimsonPro', sans-serif"; // Apply English font
-        }
-
-        // Apply italic style where necessary
-        if (block.tagName.toLowerCase() === "em" || block.tagName.toLowerCase() === "i") {
-            block.style.fontFamily = "'CrimsonPro', sans-serif";
-            block.style.fontStyle = "italic";
-        }
+document.addEventListener("DOMContentLoaded", () => {
+    document.body.style.fontFamily = "'DFPBiaoKaiShu', sans-serif";
+    document.querySelectorAll("*").forEach(el => {
+        el.style.fontFamily = "'DFPBiaoKaiShu', sans-serif";
     });
-}
-
-// Function to determine if text is mostly Chinese
-function isMostlyChinese(text) {
-    const chineseChars = text.match(/[\p{Script=Han}]/gu) || [];
-    const totalChars = text.length;
-    
-    return (chineseChars.length / totalChars) > 0.5; // If more than 50% of characters are Chinese, treat as Chinese
-}
-
-// Run detection after page load
-window.addEventListener("DOMContentLoaded", detectTextLanguageAndApplyFont);
+});
