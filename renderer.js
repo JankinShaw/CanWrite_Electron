@@ -105,15 +105,25 @@ function createCell(text) {
 }
 
 // **解析所有 YAML 数据并创建筛选器**
-// **解析所有 YAML 数据并创建筛选器** (modified for multi-select)
+// **解析所有 YAML 数据并创建筛选器** (Now detects only Markdown files with valid YAML values)
 function updateFilters(data) {
     const filterContainer = document.getElementById('filterContainer');
     filterContainer.innerHTML = ''; // 清空筛选器容器
 
     const metadataMap = new Map();
 
-    // 将文件元数据收集到 map 中
-    data.forEach(file => {
+    // **Step 1: Filter out Markdown files that contain only empty YAML fields**
+    const filteredData = data.filter(file => {
+        return Object.values(file.metadata).some(value => value !== null && value !== "" && value !== undefined);
+    });
+
+    if (filteredData.length === 0) {
+        filterContainer.innerHTML = "<p>No valid Markdown files with YAML data.</p>";
+        return;
+    }
+
+    // **Step 2: Collect all unique YAML fields from the filtered Markdown files**
+    filteredData.forEach(file => {
         Object.keys(file.metadata).forEach(key => {
             if (!metadataMap.has(key)) {
                 metadataMap.set(key, new Set());
@@ -127,37 +137,45 @@ function updateFilters(data) {
         });
     });
 
+    // **Step 3: Generate the filter UI with capitalized filter labels (keys)**
     metadataMap.forEach((values, key) => {
-        // 包装每个过滤器为 div
+        // Wrap each filter item in a div
         const filterWrapper = document.createElement('div');
         filterWrapper.classList.add('filter-item');  // 添加可选样式类
 
         const label = document.createElement('label');
         label.for = key;
-        label.textContent = `${key}:`;
+        label.textContent = `${capitalizeFirstLetter(key)}:`; // ✅ Capitalize the label (key) only
         filterWrapper.appendChild(label);
 
         const select = document.createElement('select');
         select.id = `filter-${key}`;
         select.dataset.filterKey = key;
-        select.setAttribute("multiple", true);  // 启用多选
+        select.setAttribute("multiple", true);  // Enable multi-select
 
-        // 为每个可选项创建 option 元素
+        // **Step 4: Populate dropdown values (values themselves are NOT capitalized)**
         values.forEach(value => {
-            const option = document.createElement('option');
-            option.value = value;
-            option.textContent = value;
-            select.appendChild(option);
+            if (value !== null && value !== undefined && value !== "") { // Ignore empty values
+                const option = document.createElement('option');
+                option.value = value;
+                option.textContent = value; // ✅ Keep original casing for values
+                select.appendChild(option);
+            }
         });
 
-        select.addEventListener('change', applyFilters);  // 监听筛选事件
+        select.addEventListener('change', applyFilters);  // Listen for filter selection
         filterWrapper.appendChild(select);
 
-        // 将包装器添加到筛选器容器中
+        // Add the filter wrapper to the filter container
         filterContainer.appendChild(filterWrapper);
     });
 }
 
+// ✅ Function to capitalize only the first letter of filter labels (keys)
+function capitalizeFirstLetter(str) {
+    if (!str) return "";  // Prevent errors with empty values
+    return str.charAt(0).toUpperCase() + str.slice(1);
+}
 
 
 
