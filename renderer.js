@@ -35,8 +35,6 @@ function setActiveFunction(func) {
 
 
 
-
-
 // 生成文件夹侧边栏 (已移除目录显示)
 function generateSidebar(structure, parentElement = document.getElementById('folderStructure')) {
     parentElement.innerHTML = ''; // 确保左侧栏为空，移除所有目录内容
@@ -53,12 +51,19 @@ function generateTable(data) {
         return;
     }
 
-    const visibleFields = getVisibleYamlFields();
+    // Dynamically determine which YAML fields are present in the current filtered data
+    const availableFields = new Set();
+    data.forEach(file => {
+        Object.keys(file.metadata).forEach(key => availableFields.add(key));
+    });
+
+    const visibleFields = Array.from(availableFields); // Convert set to array
     if (visibleFields.length === 0) {
-        showTemporaryAlert("At least one YAML field must be selected.");
+        showTemporaryAlert("No common YAML fields available for selected files.");
         return;
     }
 
+    // Create table header with dynamically determined fields
     const headerRow = document.createElement("tr");
     headerRow.style.backgroundColor = "#f0f0f0"; // 表头使用固定的浅灰色
     visibleFields.forEach((header) => {
@@ -68,12 +73,13 @@ function generateTable(data) {
     });
     table.appendChild(headerRow);
 
+    // Populate table rows
     data.forEach((file, rowIndex) => {
         const row = document.createElement("tr");
         row.style.backgroundColor = rowIndex % 2 === 0 ? "#ffffff" : "#f9f9f9"; // 纯粹隔行交替颜色
 
         visibleFields.forEach((key) => {
-            const cell = createCell(file.metadata[key] || "");
+            const cell = createCell(file.metadata[key] || ""); // Empty if field is not in the file
             row.appendChild(cell);
         });
 
